@@ -121,8 +121,8 @@ main:focus { outline: none; }
 .mnav-contact { display: grid; gap: 10px; }
 body.menu-open { overflow: hidden; }
 
-/* ---------- 홈 첫 화면: 사진이 가로 가득 넘어가고, 흰 글 상자가 사진 아래쪽에 걸쳐 올라옴 ---------- */
-.hero { --ov: clamp(120px, 13vw, 190px); margin-top: var(--header-h); overflow: hidden; }
+/* ---------- 홈 첫 화면: 사진이 가로 가득 넘어가고, 흰 글 상자가 사진 아래쪽에 살짝 걸침(2026-11-30 사진이 덜 가리게 72px로 줄임) ---------- */
+.hero { --ov: 72px; margin-top: var(--header-h); overflow: hidden; }
 .hero-stage { position: relative; height: clamp(420px, calc(100svh - var(--header-h) - 290px), 680px); background: var(--stone-2); }
 .hero-stage::after { content: ''; position: absolute; inset: auto 0 0; z-index: 1; height: 45%; background: linear-gradient(to top, rgba(15, 15, 14, .5), rgba(15, 15, 14, 0)); pointer-events: none; }
 .hs { --hs-dur: 5.5s; }
