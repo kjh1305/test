@@ -11,6 +11,9 @@
 /* 사이트 주소: 시안(GitHub Pages)이 기본. 실제 도메인용 묶음은 release.mjs가 SITE_URL을 넣어 만듦 (검색 허용, 주소 바꿈) */
 export const BASE_URL = (typeof process !== 'undefined' && process.env.SITE_URL) || 'https://kjh1305.github.io/test/ikkeullim/';
 export const IS_LIVE = !!(typeof process !== 'undefined' && process.env.SITE_URL);
+/* 검색엔진 소유 확인 태그 (실제 도메인 묶음에만 들어감). 2026-12-01 네이버 서치어드바이저에서 받음.
+   구글은 클라우드플레어 DNS의 TXT 레코드로 확인하므로 여기 없음 */
+export const SITE_VERIFY = { naver: 'd1e149207cb13da46608eecc3f88b23400d40168' };
 export const PH = '채울 자리';
 
 export const CO = {

@@ -1,7 +1,7 @@
 /* 공통 레이아웃: <head>, 헤더, 모바일 메뉴, 푸터, 모바일 하단 바, 공통 조각 */
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { BASE_URL, IS_LIVE, PH, CO, NAV, CHAT } from './content.mjs';
+import { BASE_URL, IS_LIVE, SITE_VERIFY, PH, CO, NAV, CHAT } from './content.mjs';
 
 const hashOf = f => createHash('md5').update(readFileSync(new URL('../assets/' + f, import.meta.url))).digest('hex').slice(0, 8);
 const VER = { css: hashOf('css/site.css'), js: hashOf('js/site.js'), ico: hashOf('favicon.png'), font: hashOf('fonts/pretendard/pretendardvariable-dynamic-subset.css') };
@@ -135,7 +135,7 @@ export function page(c, { title, desc, body, bodyClass = '' }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(desc)}">
-${IS_LIVE && c.slug !== '404.html' ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical" href="${canonical}">
+${IS_LIVE && c.slug !== '404.html' ? '' : '<meta name="robots" content="noindex">\n'}${IS_LIVE && SITE_VERIFY.naver ? `<meta name="naver-site-verification" content="${SITE_VERIFY.naver}">\n` : ''}<link rel="canonical" href="${canonical}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(CO.name)}">
 <meta property="og:locale" content="ko_KR">
