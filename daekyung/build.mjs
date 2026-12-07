@@ -7,7 +7,9 @@ import { home, about, business, projects, projectPage, contact, notFound } from 
 import { PROJECTS } from './src/content.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const write = (rel, html) => { const file = join(ROOT, rel); mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, html); return rel; };
+/* 실제 도메인 묶음은 release.mjs가 OUT_DIR(시안 폴더 밖)로 씀 */
+const OUT = process.env.OUT_DIR || ROOT;
+const write = (rel, html) => { const file = join(OUT, rel); mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, html); return rel; };
 const out = [
   write('index.html', home(ctx(''))),
   write('about/index.html', about(ctx('about/'))),

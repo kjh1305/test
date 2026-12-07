@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 const hashOf = f => createHash('md5').update(readFileSync(new URL('../assets/' + f, import.meta.url))).digest('hex').slice(0, 8);
 const VER = { css: hashOf('css/site.css'), js: hashOf('js/site.js'), ico: hashOf('favicon.png') };
 /* 공통 레이아웃: <head>, 헤더(사업분야 펼침 메뉴), 모바일 메뉴, 푸터, 떠 있는 견적문의 버튼, 모바일 하단 바, 사진 자리 */
-import { BASE_URL, PH, CO, NAV, HOME, SERVICES } from './content.mjs';
+import { BASE_URL, IS_LIVE, SITE_VERIFY, PH, CO, NAV, HOME, SERVICES } from './content.mjs';
 import { icon } from './art.mjs';
 
 export const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -103,7 +103,7 @@ function footer(c) {
       <div><dt>상담 시간</dt><dd>${val(CO.hours)}</dd></div>
     </dl>
     <div class="f-bottom">
-      <p class="f-note">이 사이트는 홈페이지 제작 시안입니다. 표시한 자리와 일부 문구는 실제 자료로 바꿀 예정입니다.</p>
+      ${IS_LIVE ? '' : '<p class="f-note">이 사이트는 홈페이지 제작 시안입니다. 표시한 자리와 일부 문구는 실제 자료로 바꿀 예정입니다.</p>'}
       <p class="f-copy">© 2026 ${CO.name}</p>
     </div>
   </div>
@@ -136,8 +136,7 @@ export function page(c, { title, desc, body, bodyClass = '' }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="${c.abs()}">
+${IS_LIVE && c.slug !== '404.html' ? '' : '<meta name="robots" content="noindex">\n'}${IS_LIVE && SITE_VERIFY.naver ? `<meta name="naver-site-verification" content="${SITE_VERIFY.naver}">\n` : ''}<link rel="canonical" href="${c.abs()}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(CO.name)}">
 <meta property="og:title" content="${esc(full)}">

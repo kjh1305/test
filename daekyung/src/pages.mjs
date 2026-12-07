@@ -1,5 +1,5 @@
 /* 페이지 본문: 홈, 회사소개, 사업분야, 시공사례(목록·현장별), 견적문의, 없는 주소 */
-import { CO, PH, SERVICES, PRINCIPLES, PROCESS, RESTORE_CHECK, PROJECTS, BEFORE_AFTER, BLOG_POSTS, FAQ, POPUPS, HOME, ABOUT, CONTACT, META } from './content.mjs';
+import { IS_LIVE, CO, PH, SERVICES, PRINCIPLES, PROCESS, RESTORE_CHECK, PROJECTS, BEFORE_AFTER, BLOG_POSTS, FAQ, POPUPS, HOME, ABOUT, CONTACT, META } from './content.mjs';
 import { icon } from './art.mjs';
 import { page, pageHead, ctaBand, btn, secHead, photo, ph, val, telHref, smsHref, br, esc } from './layout.mjs';
 
@@ -328,7 +328,13 @@ const lightbox = () => `<dialog class="lb" data-lb-dialog aria-label="사진 크
 export function contact(c) {
   const req = '<em class="req" aria-hidden="true">*</em><span class="sr">필수</span>';
   const seg = (name, items, checked = -1) => `<div class="seg">${items.map(([v, l], i) => `<label><input type="radio" name="${name}" value="${v}"${i === checked ? ' checked' : ''}><span>${l}</span></label>`).join('')}</div>`;
-  const form = `<form class="qform" novalidate data-form data-errors="${esc(JSON.stringify(CONTACT.errors))}" data-sent="${esc(CONTACT.sent)}" data-prefilled="${esc(CONTACT.prefilled)}">
+  /* 실제 도메인 묶음: 키가 있으면 Web3Forms로 실제 전송, 없으면 폼을 빼고 전화·문자·이메일만 안내.
+     시안: 지금처럼 입력 확인만 */
+  const live = IS_LIVE && CONTACT.formKey;
+  const noForm = IS_LIVE && !CONTACT.formKey;
+  const sendAttrs = live ? ` data-endpoint="https://api.web3forms.com/submit" data-key="${esc(CONTACT.formKey)}" data-fail="${esc(CONTACT.failLive)}" data-sending="${esc(CONTACT.sending)}"` : '';
+  const form = `<form class="qform" novalidate data-form data-errors="${esc(JSON.stringify(CONTACT.errors))}" data-sent="${esc(live ? CONTACT.sentLive : CONTACT.sent)}" data-prefilled="${esc(CONTACT.prefilled)}"${sendAttrs}>
+  ${live ? '<input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">' : ''}
   <fieldset class="fset field" id="f-service"><legend>공사 종류${req}</legend>${seg('service', [...SERVICES.map(s => [s.id, s.name]), ['etc', '기타']])}</fieldset>
   <fieldset class="fset"><legend>현장</legend>${seg('place', CONTACT.places.map(p => [p, p]))}</fieldset>
   <div class="fgrid">
@@ -350,7 +356,7 @@ export function contact(c) {
   <div class="field"><label for="f-message">문의 내용${req}</label><textarea id="f-message" name="message" rows="6" placeholder="공사할 곳과 원하는 내용을 편하게 적어 주세요." required></textarea></div>
   <div class="field consent">
     <label class="check"><input id="f-privacy" name="privacy" type="checkbox" required><span class="box" aria-hidden="true">${icon('check')}</span><span>개인정보 수집과 이용에 동의합니다${req}</span></label>
-    <details class="privacy-more"><summary>내용 보기</summary><p>${CONTACT.privacyText}</p></details>
+    <details class="privacy-more"><summary>내용 보기</summary><p>${live ? CONTACT.privacyLive : CONTACT.privacyText}</p></details>
   </div>
   <button class="btn btn-primary btn-lg" type="submit">견적문의 · 방문 예약 보내기</button>
   <p class="form-note">${icon('mail')}${CONTACT.formNote}</p>
@@ -374,8 +380,8 @@ export function contact(c) {
   </div>
 </section>`;
   return page(c, {
-    title: '견적문의', desc: META.contact, bodyClass: 'p-contact',
-    body: pageHead(c, { title: CONTACT.heroTitle, lede: CONTACT.heroLede, crumb: '견적문의' }) + `<section class="sec sec-first"><div class="wrap contact-in">${form}${aside}</div></section>` + faq
+    title: '견적문의', desc: META.contact, bodyClass: 'p-contact' + (noForm ? ' is-noform' : ''),
+    body: pageHead(c, { title: CONTACT.heroTitle, lede: noForm ? CONTACT.heroLedeNoForm : CONTACT.heroLede, crumb: '견적문의' }) + `<section class="sec sec-first"><div class="wrap contact-in">${noForm ? '' : form}${aside}</div></section>` + faq
   });
 }
 

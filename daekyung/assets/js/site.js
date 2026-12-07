@@ -151,8 +151,31 @@
         (first.closest('.field') || first).scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
         return;
       }
-      showToast(form.getAttribute('data-sent')); form.reset();
-      var note = $('.prefill-note', form); if (note) note.parentNode.removeChild(note);
+      var done = function () {
+        showToast(form.getAttribute('data-sent')); form.reset();
+        var note = $('.prefill-note', form); if (note) note.parentNode.removeChild(note);
+      };
+      var endpoint = form.getAttribute('data-endpoint');
+      if (!endpoint) { done(); return; }
+      /* 실제 전송(Web3Forms): 메일에 보기 좋게 한글 항목 이름으로 보냄 */
+      var btn = $('button[type="submit"]', form), label = btn.textContent;
+      var val = function (n) { var el = form.elements[n]; return el ? (el.value || '').trim() : ''; };
+      var picked = function (n) { var r = $('input[name="' + n + '"]:checked', form); return r ? r.nextElementSibling.textContent : ''; };
+      var data = {
+        access_key: form.getAttribute('data-key'),
+        subject: '[홈페이지 견적문의] ' + picked('service') + ' / ' + val('name'),
+        from_name: '대경기업 홈페이지',
+        '공사 종류': picked('service'), '현장': picked('place'), '현장 위치': val('site'), '대략의 면적': val('size'),
+        '방문 희망 날짜': val('date'), '방문 희망 시간대': picked('time'), '공사 희망 일정': val('when'),
+        '이름': val('name'), '연락처': val('phone'), '문의 내용': val('message'),
+        botcheck: form.elements.botcheck && form.elements.botcheck.checked
+      };
+      btn.disabled = true; btn.textContent = form.getAttribute('data-sending');
+      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.success) throw new Error('fail'); }); })
+        .then(done)
+        .catch(function () { showToast(form.getAttribute('data-fail')); })
+        .then(function () { btn.disabled = false; btn.textContent = label; });
     });
     /* ?service=restore 처럼 붙이면 그 공사 종류를 미리 선택 */
     var svc = new URLSearchParams(window.location.search).get('service');

@@ -14,7 +14,12 @@
    img: 'x.webp', w: 800, h: 600, alt: '설명'처럼 채우면 assets/img/x.webp 사진이 나옵니다.
    ========================================================= */
 
-export const BASE_URL = 'https://kjh1305.github.io/test/daekyung/';
+/* 사이트 주소: 시안(GitHub Pages)이 기본. 실제 도메인용 묶음은 release.mjs가 SITE_URL을 넣어 만듦
+   (검색 허용, 맨 아래 '시안입니다' 문구 뺌, 주소를 실제 도메인으로) */
+export const BASE_URL = (typeof process !== 'undefined' && process.env.SITE_URL) || 'https://kjh1305.github.io/test/daekyung/';
+export const IS_LIVE = !!(typeof process !== 'undefined' && process.env.SITE_URL);
+/* 검색엔진 소유 확인 태그 (실제 도메인 묶음에만 들어감). 네이버 서치어드바이저에서 받은 content 값을 넣음 */
+export const SITE_VERIFY = { naver: null };
 export const PH = '자료를 받으면 채울 자리';
 
 export const CO = {
@@ -402,8 +407,18 @@ export const CONTACT = {
     privacy: '개인정보 수집과 이용에 동의해 주세요.'
   },
   sent: '입력한 내용을 확인했어요. 시안이라 실제로 전송되지는 않습니다.',
+  /* 실제 전송: Web3Forms(무료, 월 250건) 키를 넣으면 폼 내용이 업체 이메일로 감.
+     키는 web3forms.com에서 업체 이메일을 넣으면 그 메일로 옴. 키는 원래 화면에 보이는 값이라 숨길 필요 없음.
+     실제 도메인 묶음에서 키가 없으면 폼을 빼고 전화·문자·이메일 안내만 보여 줌 */
+  formKey: (typeof process !== 'undefined' && process.env.WEB3FORMS_KEY) || null,
+  sentLive: '문의가 접수됐습니다. 확인하고 연락드리겠습니다.',
+  failLive: '보내지 못했습니다. 잠시 뒤 다시 보내거나 전화·문자로 문의해 주세요.',
+  sending: '보내는 중…',
+  heroLedeNoForm: '전화, 문자, 이메일로 24시간 언제든 문의하실 수 있습니다. 현장 주소와 사진을 함께 보내 주시면 더 빨리 안내해 드립니다.',
   prefilled: '고른 공사 종류를 미리 선택해 두었어요.',
-  privacyText: '수집 항목: 이름, 연락처, 현장 위치, 문의 내용. 이용 목적: 견적 상담과 현장 방문 일정 안내. 보관 기간: 상담 종료 후 1년 (예시 문구, 회사 기준으로 바꿔야 함).'
+  privacyText: '수집 항목: 이름, 연락처, 현장 위치, 문의 내용. 이용 목적: 견적 상담과 현장 방문 일정 안내. 보관 기간: 상담 종료 후 1년 (예시 문구, 회사 기준으로 바꿔야 함).',
+  /* 실제 폼용: 보관 기간은 업체 확인 필요. 전송을 Web3Forms에 맡기므로 처리 위탁을 적음 */
+  privacyLive: '수집 항목: 이름, 연락처, 현장 위치, 문의 내용. 이용 목적: 견적 상담과 현장 방문 일정 안내. 보관 기간: 상담 종료 후 1년. 처리 위탁: 문의 내용을 대경기업 이메일로 전달하기 위해 Web3Forms(해외 이메일 전송 서비스)를 거칩니다. 동의하지 않으셔도 전화·문자·이메일로 문의하실 수 있습니다.'
 };
 
 export const META = {

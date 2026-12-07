@@ -167,6 +167,10 @@ body.menu-open { overflow: hidden; }
 .hero-btns .btn-line { font-variant-numeric: tabular-nums; }
 .hero-hours { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
 .hero-hours .dot { width: 8px; height: 8px; border-radius: 50%; background: #1E9E5A; box-shadow: 0 0 0 4px rgba(30, 158, 90, .14); }
+.qform .hp { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.is-noform .contact-in { grid-template-columns: 1fr; }
+.is-noform .contact-aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.qform button[disabled] { opacity: .6; cursor: progress; }
 .form-note { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 14.5px; color: var(--muted); }
 .form-note .ic { width: 17px; height: 17px; flex: none; }
 .ca-btns { display: grid; gap: 8px; margin-top: 16px; }
@@ -579,6 +583,7 @@ p.ca-phone { font-size: 16px; font-weight: 600; letter-spacing: 0; }
   .biz:nth-of-type(even) .biz-photo { order: 0; }
 }
 @media (max-width: 640px) {
+  .is-noform .contact-aside { grid-template-columns: 1fr; }
   :root { --header-h: 64px; --gut: 20px; }
   body { font-size: 16px; padding-bottom: 60px; }
   .logo-svg { height: 36px; }
