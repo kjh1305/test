@@ -168,6 +168,13 @@ WEB3FORMS_KEY=키 SITE_URL=https://도메인/ node release.mjs <출력 폴더>
 - 네이버 소유 확인 태그는 `SITE_VERIFY.naver`에 넣으면 실제 묶음에만 들어감. 구글은 DNS TXT로 확인
 - 호스팅은 클라우드플레어 Pages를 권함(이끌림에서 가비아 웹호스팅 + 클라우드플레어 조합이 막힌 일 때문, 이끌림 README 참고). 출력 폴더를 zip으로 묶어 Pages에 끌어다 놓으면 됨
 
+**지금 올라간 곳 (2026-12-07)**
+- 도메인 `dkdiverse.com`(가비아 등록). 네임서버를 클라우드플레어로 바꿈. 가비아 DNS 화면은 이제 효과 없음
+- 클라우드플레어 계정의 Worker `cold-pond-e668`(정적 파일, `https://cold-pond-e668.tk51123.workers.dev`)에 zip을 올림. Pages가 아니라 Worker로 만들어졌지만 무료·속도는 같음
+- Worker 설정 > 도메인 및 경로에 `dkdiverse.com`, `www.dkdiverse.com` 연결. SSL 전체(엄격), 항상 HTTPS 사용 켬
+- 고칠 때: `SITE_URL=https://dkdiverse.com/ node release.mjs <출력 폴더>` → zip → 같은 Worker에 새로 올림
+- 견적문의 폼은 Web3Forms 키가 없어 아직 빠진 판(전화·문자·이메일 안내)
+
 ## 구조
 
 - `src/content.mjs`: 모든 문구, 회사 정보, 알림 팝업(`POPUPS`), 사업분야(`SERVICES`), 일하는 원칙(`PRINCIPLES`), 시공사례, 자주 묻는 질문, 사진 자리
