@@ -410,7 +410,7 @@ export const CONTACT = {
   /* 실제 전송: Web3Forms(무료, 월 250건) 키를 넣으면 폼 내용이 업체 이메일로 감.
      키는 web3forms.com에서 업체 이메일을 넣으면 그 메일로 옴. 키는 원래 화면에 보이는 값이라 숨길 필요 없음.
      실제 도메인 묶음에서 키가 없으면 폼을 빼고 전화·문자·이메일 안내만 보여 줌 */
-  formKey: (typeof process !== 'undefined' && process.env.WEB3FORMS_KEY) || null,
+  formKey: (typeof process !== 'undefined' && process.env.WEB3FORMS_KEY) || '695b7676-a18d-4a06-a6cb-b1cc82f98ed9', /* 2026-12-07 tk51123@naver.com으로 발급(폼 이름: 대경기업 견적문의). 실제 도메인 묶음에서만 씀 */
   sentLive: '문의가 접수됐습니다. 확인하고 연락드리겠습니다.',
   failLive: '보내지 못했습니다. 잠시 뒤 다시 보내거나 전화·문자로 문의해 주세요.',
   sending: '보내는 중…',

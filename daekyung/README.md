@@ -173,7 +173,7 @@ WEB3FORMS_KEY=키 SITE_URL=https://도메인/ node release.mjs <출력 폴더>
 - 클라우드플레어 계정의 Worker `cold-pond-e668`(정적 파일, `https://cold-pond-e668.tk51123.workers.dev`)에 zip을 올림. Pages가 아니라 Worker로 만들어졌지만 무료·속도는 같음
 - Worker 설정 > 도메인 및 경로에 `dkdiverse.com`, `www.dkdiverse.com` 연결. SSL 전체(엄격), 항상 HTTPS 사용 켬
 - 고칠 때: `SITE_URL=https://dkdiverse.com/ node release.mjs <출력 폴더>` → zip → 같은 Worker에 새로 올림
-- 견적문의 폼은 Web3Forms 키가 없어 아직 빠진 판(전화·문자·이메일 안내)
+- 견적문의 폼: 2026-12-07 Web3Forms 키(tk51123@naver.com, 폼 이름 '대경기업 견적문의')를 `CONTACT.formKey`에 넣음. 실제 도메인 묶음에서만 전송, 시안은 그대로 입력 확인만
 
 ## 구조
 
