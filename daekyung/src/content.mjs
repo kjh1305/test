@@ -19,7 +19,7 @@
 export const BASE_URL = (typeof process !== 'undefined' && process.env.SITE_URL) || 'https://kjh1305.github.io/test/daekyung/';
 export const IS_LIVE = !!(typeof process !== 'undefined' && process.env.SITE_URL);
 /* 검색엔진 소유 확인 태그 (실제 도메인 묶음에만 들어감). 네이버 서치어드바이저에서 받은 content 값을 넣음 */
-export const SITE_VERIFY = { naver: null };
+export const SITE_VERIFY = { naver: '5f97097f6f1dd9e9f96fad6823815aa1b1646ed8' }; /* 2026-12-07 이끌림 네이버 계정으로 받음 */
 export const PH = '자료를 받으면 채울 자리';
 
 export const CO = {
